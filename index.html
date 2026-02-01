@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Rahul 💖</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to bottom, #ffe6f0, #fff);
+    text-align: center;
+    overflow-x: hidden;
+  }
+
+  .page {
+    min-height: 100vh;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+  }
+
+  .page.active {
+    display: flex;
+  }
+
+  h1 {
+    color: #ff3366;
+    font-size: 2.5rem;
+    animation: fadeIn 2s ease;
+  }
+
+  p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    color: #444;
+    animation: fadeIn 2.5s ease;
+  }
+
+  .btn {
+    margin-top: 30px;
+    padding: 15px 35px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 30px;
+    background: #ff3366;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(255, 51, 102, 0.4);
+    transition: transform 0.3s;
+  }
+
+  .btn:hover {
+    transform: scale(1.1);
+  }
+
+  .hearts span {
+    position: fixed;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .options {
+    margin-top: 30px;
+  }
+
+  .no-btn {
+    position: absolute;
+    background: #999;
+  }
+
+  .flowers {
+    font-size: 2rem;
+    animation: fadeIn 3s ease;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- Floating hearts -->
+<div class="hearts"></div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <h1>Hey My Sweet Rahul Choragudi 💖</h1>
+  <p>
+    From strangers to something so beautiful…  
+    you slowly became my **peace**, my **safest place**,  
+    and the person my heart trusts the most 🌸
+  </p>
+  <button class="btn" onclick="nextPage(2)">A little surprise for you 💝</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <h1>My Heart Feels Home With You 🤍</h1>
+  <p>
+    Every laugh, every silence, every small moment with you  
+    feels warm, safe, and deeply special.  
+    You’re not just my boyfriend…  
+    you’re the calm my heart always searches for ✨
+  </p>
+  <div class="flowers">🌹🌸💐🌷🌺</div>
+  <button class="btn" onclick="nextPage(3)">One last question 💌</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <h1>Rahul Choragudi 💘</h1>
+  <p>
+    Will you be my **Valentine**,  
+    my **lifetime peace**,  
+    and my **safest place** — today, tomorrow, and always? 🥹❤️
+  </p>
+
+  <div class="options">
+    <button class="btn" onclick="yesClicked()">YES 💖</button>
+    <button class="btn no-btn" id="noBtn">NO 🙈</button>
+  </div>
+</div>
+
+<script>
+  function nextPage(num) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page' + num).classList.add('active');
+  }
+
+  function yesClicked() {
+    alert("YAY!!! 💖 I knew it! You’re my forever 🥰");
+  }
+
+  const noBtn = document.getElementById("noBtn");
+  noBtn.addEventListener("mouseover", () => {
+    noBtn.style.top = Math.random() * window.innerHeight + "px";
+    noBtn.style.left = Math.random() * window.innerWidth + "px";
+  });
+
+  // floating hearts
+  setInterval(() => {
+    const heart = document.createElement("span");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+    document.querySelector(".hearts").appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }, 300);
+</script>
+
+</body>
+</html>
